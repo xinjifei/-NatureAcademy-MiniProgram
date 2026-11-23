@@ -1,0 +1,126 @@
+.dining-page {
+  padding: 28rpx 32rpx 0;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.manage-button {
+  min-width: 138rpx;
+  padding: 0 24rpx;
+  line-height: 72rpx;
+}
+
+.history-hint {
+  display: flex;
+  margin: 32rpx 4rpx 20rpx;
+  justify-content: space-between;
+  color: #7d8980;
+  font-size: 24rpx;
+}
+
+.meal-swiper {
+  height: calc(100vh - 300rpx);
+}
+
+.meal-scroll {
+  width: 100%;
+  height: 100%;
+}
+
+.meal-plan {
+  padding: 32rpx 28rpx;
+}
+
+.plan-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 28rpx;
+  border-bottom: 2rpx solid #eef1ed;
+}
+
+.plan-title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.plan-date {
+  margin-top: 10rpx;
+  color: #849087;
+  font-size: 23rpx;
+}
+
+.status-tag {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.status-tag.approved {
+  color: #346a45;
+  background: #e3efe5;
+}
+
+.status-tag.draft {
+  color: #9b6a27;
+  background: #f8eddc;
+}
+
+.day-card {
+  padding: 28rpx 0;
+  border-bottom: 2rpx solid #eef1ed;
+}
+
+.day-card:last-child {
+  border-bottom: none;
+}
+
+.day-heading {
+  display: flex;
+  margin-bottom: 18rpx;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.day-name {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.day-date {
+  color: #8b958e;
+  font-size: 22rpx;
+}
+
+.meal-row {
+  display: flex;
+  padding: 9rpx 0;
+  font-size: 27rpx;
+  line-height: 1.5;
+}
+
+.meal-label {
+  width: 90rpx;
+  flex: none;
+  color: #8b6e52;
+  font-weight: 600;
+}
+
+.meal-value {
+  color: #3f4b43;
+}
+
+.bottom-space {
+  height: 48rpx;
+}
+
+.empty-state {
+  margin-top: 40rpx;
+  padding: 80rpx 40rpx;
+  color: #7d8980;
+  text-align: center;
+}

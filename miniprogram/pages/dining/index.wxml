@@ -1,0 +1,59 @@
+<view class="dining-page">
+  <view class="page-header">
+    <view>
+      <view class="eyebrow">WEEKLY MENU</view>
+      <view class="page-title">每周餐表</view>
+      <view class="page-subtitle">左右滑动查看往周记录</view>
+    </view>
+    <button class="manage-button secondary-button" bindtap="openManage">管理</button>
+  </view>
+
+  <view class="history-hint">
+    <text>{{currentHint}}</text>
+    <text>{{currentIndex + 1}} / {{plans.length}}</text>
+  </view>
+
+  <swiper
+    wx:if="{{plans.length}}"
+    class="meal-swiper"
+    current="{{currentIndex}}"
+    bindchange="handleSwiperChange"
+    duration="280"
+  >
+    <swiper-item wx:for="{{plans}}" wx:key="id" wx:for-item="plan">
+      <scroll-view class="meal-scroll" scroll-y="true" enhanced="true" show-scrollbar="false">
+        <view class="meal-plan card">
+          <view class="plan-heading">
+            <view>
+              <view class="plan-title">{{plan.title}}</view>
+              <view class="plan-date">{{plan.startDate}} 至 {{plan.endDate}}</view>
+            </view>
+            <view class="status-tag {{plan.status}}">{{plan.statusText}}</view>
+          </view>
+
+          <view class="day-card" wx:for="{{plan.days}}" wx:key="date" wx:for-item="day">
+            <view class="day-heading">
+              <text class="day-name">{{day.name}}</text>
+              <text class="day-date">{{day.date}}</text>
+            </view>
+            <view class="meal-row">
+              <text class="meal-label">早餐</text>
+              <text class="meal-value">{{day.breakfast || '暂未填写'}}</text>
+            </view>
+            <view class="meal-row">
+              <text class="meal-label">午餐</text>
+              <text class="meal-value">{{day.lunch || '暂未填写'}}</text>
+            </view>
+            <view class="meal-row">
+              <text class="meal-label">加餐</text>
+              <text class="meal-value">{{day.snack || '暂未填写'}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="bottom-space"></view>
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+
+  <view wx:else class="empty-state card">还没有餐表，请进入管理页面新建。</view>
+</view>

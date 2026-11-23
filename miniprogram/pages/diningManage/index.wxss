@@ -1,0 +1,147 @@
+.manage-page {
+  padding-bottom: 80rpx;
+}
+
+.selector-card,
+.editor-card,
+.advanced-card {
+  margin-top: 32rpx;
+  padding: 30rpx;
+}
+
+.field-label {
+  margin-bottom: 16rpx;
+  color: #5f6d63;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.picker-value {
+  display: flex;
+  min-height: 88rpx;
+  padding: 0 24rpx;
+  align-items: center;
+  justify-content: space-between;
+  border: 2rpx solid #dce4dd;
+  border-radius: 18rpx;
+  background: #fafcf9;
+  font-size: 28rpx;
+}
+
+.picker-arrow {
+  color: #728077;
+  font-size: 36rpx;
+}
+
+.empty-inline {
+  color: #8b958e;
+  font-size: 26rpx;
+}
+
+.title-input,
+.meal-input {
+  width: 100%;
+  border: 2rpx solid #dce4dd;
+  border-radius: 16rpx;
+  background: #fafcf9;
+}
+
+.title-input {
+  height: 88rpx;
+  padding: 0 22rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.date-range {
+  margin-top: 14rpx;
+  color: #88938b;
+  font-size: 23rpx;
+}
+
+.edit-day {
+  margin-top: 34rpx;
+  padding-top: 30rpx;
+  border-top: 2rpx solid #edf0ed;
+}
+
+.edit-day-heading {
+  display: flex;
+  margin-bottom: 22rpx;
+  justify-content: space-between;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.edit-day-heading text:last-child {
+  color: #89958c;
+  font-size: 22rpx;
+  font-weight: 400;
+}
+
+.input-group {
+  display: flex;
+  margin-top: 18rpx;
+  align-items: center;
+}
+
+.input-label {
+  width: 82rpx;
+  flex: none;
+  color: #80654d;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.meal-input {
+  height: 78rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+}
+
+.advanced-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.advanced-title {
+  font-size: 31rpx;
+  font-weight: 700;
+}
+
+.advanced-description {
+  margin-top: 8rpx;
+  color: #849087;
+  font-size: 23rpx;
+}
+
+.advanced-arrow {
+  color: #718077;
+  font-size: 40rpx;
+  transition: transform 0.2s ease;
+}
+
+.advanced-arrow.open {
+  transform: rotate(180deg);
+}
+
+.advanced-actions {
+  display: grid;
+  margin-top: 28rpx;
+  padding-top: 28rpx;
+  gap: 18rpx;
+  border-top: 2rpx solid #edf0ed;
+}
+
+.advanced-actions button {
+  width: 100%;
+}
+
+.local-note {
+  margin: 28rpx 20rpx 0;
+  color: #929b94;
+  font-size: 23rpx;
+  line-height: 1.6;
+  text-align: center;
+}

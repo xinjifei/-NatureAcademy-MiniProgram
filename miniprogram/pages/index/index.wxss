@@ -1,0 +1,75 @@
+.home-page {
+  padding-top: 76rpx;
+}
+
+.hero {
+  padding: 20rpx 8rpx 64rpx;
+}
+
+.section-title {
+  margin: 0 4rpx 24rpx;
+  color: #56635a;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.module-card {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 32rpx;
+}
+
+.module-icon {
+  display: flex;
+  width: 92rpx;
+  height: 92rpx;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 28rpx;
+  color: #ffffff;
+  background: #d48a4a;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.module-content {
+  min-width: 0;
+  margin-left: 28rpx;
+  flex: 1;
+}
+
+.module-name {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.module-description {
+  margin-top: 10rpx;
+  color: #6f7a72;
+  font-size: 25rpx;
+}
+
+.module-meta {
+  display: inline-block;
+  margin-top: 18rpx;
+  padding: 7rpx 16rpx;
+  border-radius: 999rpx;
+  color: #346a45;
+  background: #e7efe8;
+  font-size: 22rpx;
+}
+
+.module-arrow {
+  margin-left: 20rpx;
+  color: #91a096;
+  font-size: 52rpx;
+  font-weight: 300;
+}
+
+.coming-soon {
+  margin-top: 32rpx;
+  color: #909a92;
+  font-size: 24rpx;
+  text-align: center;
+}

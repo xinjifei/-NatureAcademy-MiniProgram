@@ -1,0 +1,61 @@
+<view class="page-shell manage-page">
+  <view class="eyebrow">MANAGEMENT</view>
+  <view class="page-title">管理餐表</view>
+  <view class="page-subtitle">选择餐表后填写；查看页面始终保持只读。</view>
+
+  <view class="selector-card card">
+    <view class="field-label">选择要修改的餐表</view>
+    <picker wx:if="{{plans.length}}" mode="selector" range="{{pickerLabels}}" value="{{selectedIndex}}" bindchange="selectPlan">
+      <view class="picker-value">
+        <text>{{pickerLabels[selectedIndex]}}</text>
+        <text class="picker-arrow">⌄</text>
+      </view>
+    </picker>
+    <view wx:else class="empty-inline">暂无餐表，请在高级操作中新建。</view>
+  </view>
+
+  <view wx:if="{{currentPlan}}" class="editor-card card">
+    <view class="field-label">餐表名称</view>
+    <input class="title-input" value="{{currentPlan.title}}" bindinput="handleTitleInput" placeholder="输入餐表名称" />
+    <view class="date-range">{{currentPlan.startDate}} 至 {{currentPlan.endDate}}</view>
+
+    <view class="edit-day" wx:for="{{currentPlan.days}}" wx:key="date" wx:for-item="day" wx:for-index="dayIndex">
+      <view class="edit-day-heading">
+        <text>{{day.name}}</text>
+        <text>{{day.date}}</text>
+      </view>
+
+      <view class="input-group">
+        <view class="input-label">早餐</view>
+        <input class="meal-input" value="{{day.breakfast}}" data-day-index="{{dayIndex}}" data-field="breakfast" bindinput="handleMealInput" placeholder="填写早餐" />
+      </view>
+      <view class="input-group">
+        <view class="input-label">午餐</view>
+        <input class="meal-input" value="{{day.lunch}}" data-day-index="{{dayIndex}}" data-field="lunch" bindinput="handleMealInput" placeholder="填写午餐" />
+      </view>
+      <view class="input-group">
+        <view class="input-label">加餐</view>
+        <input class="meal-input" value="{{day.snack}}" data-day-index="{{dayIndex}}" data-field="snack" bindinput="handleMealInput" placeholder="填写加餐" />
+      </view>
+    </view>
+  </view>
+
+  <view class="advanced-card card">
+    <view class="advanced-heading" bindtap="toggleAdvanced">
+      <view>
+        <view class="advanced-title">高级操作</view>
+        <view class="advanced-description">新建、保存、批准或删除餐表</view>
+      </view>
+      <view class="advanced-arrow {{advancedOpen ? 'open' : ''}}">⌄</view>
+    </view>
+
+    <view wx:if="{{advancedOpen}}" class="advanced-actions">
+      <button class="secondary-button" bindtap="createPlan">新建下周餐表</button>
+      <button wx:if="{{currentPlan}}" class="secondary-button" bindtap="saveDraft">保存草稿</button>
+      <button wx:if="{{currentPlan}}" class="primary-button" bindtap="approvePlan">批准并发布</button>
+      <button wx:if="{{currentPlan}}" class="danger-button" bindtap="deletePlan">删除当前餐表</button>
+    </view>
+  </view>
+
+  <view class="local-note">当前版本保存在本机；云数据库与角色权限将在后续接入。</view>
+</view>
