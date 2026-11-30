@@ -35,8 +35,11 @@ function createDays(monday, seeded = false) {
       name,
       date: formatDate(date),
       breakfast: meals[0],
+      breakfastProvider: "",
       lunch: meals[1],
+      lunchProvider: "",
       snack: meals[2],
+      snackProvider: "",
     };
   });
 }
@@ -54,7 +57,7 @@ function createMealPlan(offsetWeeks = 0, seeded = false, approved = false) {
     startDate,
     endDate,
     status: approved ? "approved" : "draft",
-    statusText: approved ? "已批准" : "草稿",
+    statusText: approved ? "使用中" : "草稿",
     days: createDays(monday, seeded),
     updatedAt: new Date().toISOString(),
   };
@@ -81,7 +84,16 @@ function ensurePlans() {
 
 function getMealPlans() {
   // TODO(云端): 改为查询 mealPlans 集合，只返回当前用户有权查看的餐表。
-  return ensurePlans();
+  return ensurePlans().map((plan) => ({
+    ...plan,
+    statusText: plan.status === "approved" ? "使用中" : "草稿",
+    days: plan.days.map((day) => ({
+      breakfastProvider: "",
+      lunchProvider: "",
+      snackProvider: "",
+      ...day,
+    })),
+  }));
 }
 
 function saveMealPlan(plan) {
@@ -89,7 +101,7 @@ function saveMealPlan(plan) {
   const plans = ensurePlans();
   const normalized = {
     ...plan,
-    statusText: plan.status === "approved" ? "已批准" : "草稿",
+    statusText: plan.status === "approved" ? "使用中" : "草稿",
     updatedAt: new Date().toISOString(),
   };
   const index = plans.findIndex((item) => item.id === normalized.id);

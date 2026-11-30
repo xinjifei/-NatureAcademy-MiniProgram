@@ -2,7 +2,7 @@
   <view class="hero">
     <view class="eyebrow">NATURE SCHOOL</view>
     <view class="page-title">自然学堂</view>
-    <view class="page-subtitle">从每周餐饮开始，把学堂里的信息安稳地收在一起。</view>
+    <view class="page-subtitle">内测版本：0.1</view>
   </view>
 
   <view class="section-title">功能模块</view>

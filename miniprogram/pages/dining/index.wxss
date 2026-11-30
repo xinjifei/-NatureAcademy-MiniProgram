@@ -114,6 +114,12 @@
   color: #3f4b43;
 }
 
+.provider-row {
+  margin: 0 0 12rpx 90rpx;
+  color: #849087;
+  font-size: 23rpx;
+}
+
 .bottom-space {
   height: 48rpx;
 }

@@ -17,12 +17,13 @@ Page({
   },
 
   loadPlans() {
-    const plans = mealStore.getMealPlans();
+    const plans = mealStore.getMealPlans().filter((plan) => plan.status === "approved");
     const currentIndex = Math.min(this.data.currentIndex, Math.max(plans.length - 1, 0));
+    const currentWeek = mealStore.createMealPlan().startDate;
     this.setData({
       plans,
       currentIndex,
-      currentHint: currentIndex === 0 ? "本周餐表" : `历史餐表 · 第 ${currentIndex + 1} 份`,
+      currentHint: plans.length && plans[currentIndex].startDate === currentWeek ? "本周餐表" : "历史餐表",
     });
   },
 
@@ -30,7 +31,7 @@ Page({
     const currentIndex = event.detail.current;
     this.setData({
       currentIndex,
-      currentHint: currentIndex === 0 ? "本周餐表" : `历史餐表 · 第 ${currentIndex + 1} 份`,
+      currentHint: this.data.plans[currentIndex].startDate === mealStore.createMealPlan().startDate ? "本周餐表" : "历史餐表",
     });
   },
 

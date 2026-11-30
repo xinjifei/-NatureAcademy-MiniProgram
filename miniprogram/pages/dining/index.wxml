@@ -3,7 +3,7 @@
     <view>
       <view class="eyebrow">WEEKLY MENU</view>
       <view class="page-title">每周餐表</view>
-      <view class="page-subtitle">左右滑动查看往周记录</view>
+    <view class="page-subtitle">左右滑动查看已批准的餐表</view>
     </view>
     <button class="manage-button secondary-button" bindtap="openManage">管理</button>
   </view>
@@ -40,14 +40,17 @@
               <text class="meal-label">早餐</text>
               <text class="meal-value">{{day.breakfast || '暂未填写'}}</text>
             </view>
+            <view class="provider-row">供餐人：{{day.breakfastProvider || '暂未填写'}}</view>
             <view class="meal-row">
               <text class="meal-label">午餐</text>
               <text class="meal-value">{{day.lunch || '暂未填写'}}</text>
             </view>
+            <view class="provider-row">供餐人：{{day.lunchProvider || '暂未填写'}}</view>
             <view class="meal-row">
               <text class="meal-label">加餐</text>
               <text class="meal-value">{{day.snack || '暂未填写'}}</text>
             </view>
+            <view class="provider-row">供餐人：{{day.snackProvider || '暂未填写'}}</view>
           </view>
         </view>
         <view class="bottom-space"></view>
@@ -55,5 +58,5 @@
     </swiper-item>
   </swiper>
 
-  <view wx:else class="empty-state card">还没有餐表，请进入管理页面新建。</view>
+  <view wx:else class="empty-state card">还没有使用中的餐表，请进入管理页面创建并批准。</view>
 </view>
