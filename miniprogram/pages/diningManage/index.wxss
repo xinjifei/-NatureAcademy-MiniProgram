@@ -68,10 +68,42 @@
   font-weight: 600;
 }
 
-.date-range {
-  margin-top: 14rpx;
-  color: #88938b;
-  font-size: 23rpx;
+.date-editor {
+  display: flex;
+  margin-top: 24rpx;
+  padding: 20rpx 22rpx;
+  justify-content: space-between;
+  border: 2rpx solid #dce4dd;
+  border-radius: 16rpx;
+  background: #fafcf9;
+}
+
+.date-label {
+  margin-bottom: 8rpx;
+  color: #849087;
+  font-size: 22rpx;
+}
+
+.date-picker-value,
+.date-end-value {
+  color: #35443a;
+  font-size: 27rpx;
+}
+
+.date-picker-value text {
+  margin-left: 12rpx;
+  color: #346a45;
+  font-size: 22rpx;
+}
+
+.date-end {
+  text-align: right;
+}
+
+.date-help {
+  margin-top: 10rpx;
+  color: #8c968e;
+  font-size: 22rpx;
 }
 
 .edit-day {

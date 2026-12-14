@@ -4,6 +4,21 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
+function pad(value) {
+  return String(value).padStart(2, "0");
+}
+
+function formatDate(date) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function parseDate(value) {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+const WEEKDAY_NAMES = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+
 Page({
   data: {
     drafts: [],
@@ -75,41 +90,89 @@ Page({
     });
   },
 
+  handleStartDateChange(event) {
+    const startDate = parseDate(event.detail.value);
+    const days = this.data.currentPlan.days.map((day, index) => {
+      const date = new Date(startDate);
+      date.setDate(startDate.getDate() + index);
+      return {
+        ...day,
+        name: WEEKDAY_NAMES[date.getDay()],
+        date: formatDate(date),
+      };
+    });
+    this.setData({
+      "currentPlan.startDate": days[0].date,
+      "currentPlan.endDate": days[days.length - 1].date,
+      "currentPlan.days": days,
+      dirty: true,
+    });
+  },
+
   createPlan() {
     this.discardThen(() => {
-      const existingDates = new Set(mealStore.getMealPlans().map((item) => item.startDate));
-      let offsetWeeks = 1;
-      let newPlan = mealStore.createMealPlan(offsetWeeks);
-      while (existingDates.has(newPlan.startDate)) {
-        offsetWeeks += 1;
-        newPlan = mealStore.createMealPlan(offsetWeeks);
-      }
-      mealStore.saveMealPlan(newPlan);
-      this.loadPlans(newPlan.id);
-      wx.showToast({ title: "已新建草稿" });
+      wx.showModal({
+        title: "新建草稿",
+        content: "确定新建一份空白餐表草稿吗？",
+        success: (result) => {
+          if (!result.confirm) return;
+          const existingDates = new Set(mealStore.getMealPlans().map((item) => item.startDate));
+          let offsetWeeks = 1;
+          let newPlan = mealStore.createMealPlan(offsetWeeks);
+          while (existingDates.has(newPlan.startDate)) {
+            offsetWeeks += 1;
+            newPlan = mealStore.createMealPlan(offsetWeeks);
+          }
+          mealStore.saveMealPlan(newPlan);
+          this.loadPlans(newPlan.id);
+          wx.showToast({ title: "已新建草稿" });
+        },
+      });
     });
   },
 
   savePlan() {
     if (!this.validateTitle()) return;
-    const plan = mealStore.saveMealPlan(this.data.currentPlan);
-    this.loadPlans(plan.id);
-    wx.showToast({ title: plan.status === "draft" ? "草稿已保存" : "修改已保存" });
+    wx.showModal({
+      title: this.data.mode === "fill" ? "保存草稿" : "保存修改",
+      content: `确定保存“${this.data.currentPlan.title}”吗？`,
+      success: (result) => {
+        if (!result.confirm) return;
+        const plan = mealStore.saveMealPlan(this.data.currentPlan);
+        this.loadPlans(plan.id);
+        wx.showToast({ title: plan.status === "draft" ? "草稿已保存" : "修改已保存" });
+      },
+    });
   },
 
-  approvePlan() {
-    if (this.data.mode !== "fill" || !this.validateTitle()) return;
-    const incomplete = this.data.currentPlan.days.some(
-      (day) => !day.breakfast.trim() || !day.lunch.trim() || !day.snack.trim()
-    );
-    if (incomplete) {
-      wx.showToast({ title: "请先填写完整餐表", icon: "none" });
-      return;
+  saveOrApprovePlan() {
+    if (!this.data.currentPlan || !this.validateTitle()) return;
+    const isDraft = this.data.currentPlan.status === "draft";
+    if (isDraft) {
+      const incomplete = this.data.currentPlan.days.some(
+        (day) => !day.breakfast.trim() || !day.lunch.trim() || !day.snack.trim()
+      );
+      if (incomplete) {
+        wx.showToast({ title: "请先填写完整餐表", icon: "none" });
+        return;
+      }
     }
-    // TODO(云端): 由云函数校验当前用户是否为班长或老师，再批准餐表。
-    const plan = mealStore.saveMealPlan({ ...this.data.currentPlan, status: "approved" });
-    this.loadPlans(plan.id);
-    wx.showToast({ title: "已批准并保存" });
+    wx.showModal({
+      title: isDraft ? "保存并批准" : "保存餐表",
+      content: isDraft
+        ? `确定批准“${this.data.currentPlan.title}”并设为使用中吗？`
+        : `确定保存对“${this.data.currentPlan.title}”的修改吗？`,
+      success: (result) => {
+        if (!result.confirm) return;
+        // TODO(云端): 由云函数校验当前用户是否为班长或老师，再保存或批准餐表。
+        const plan = mealStore.saveMealPlan({
+          ...this.data.currentPlan,
+          status: isDraft ? "approved" : this.data.currentPlan.status,
+        });
+        this.loadPlans(plan.id);
+        wx.showToast({ title: isDraft ? "已批准并保存" : "餐表已保存" });
+      },
+    });
   },
 
   deletePlan() {

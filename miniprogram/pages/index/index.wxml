@@ -2,7 +2,7 @@
   <view class="hero">
     <view class="eyebrow">NATURE SCHOOL</view>
     <view class="page-title">自然学堂</view>
-    <view class="page-subtitle">内测版本：0.1</view>
+    <view class="page-subtitle">版本：0.1</view>
   </view>
 
   <view class="section-title">功能模块</view>
@@ -12,7 +12,7 @@
     <view class="module-content">
       <view class="module-name">餐饮管理</view>
       <view class="module-description">查看本周餐表与历史记录</view>
-      <view class="module-meta">MVP 已开放</view>
+      <view class="module-meta">MVP 版本</view>
     </view>
     <view class="module-arrow">›</view>
   </view>

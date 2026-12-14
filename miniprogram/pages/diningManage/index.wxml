@@ -27,15 +27,27 @@
     <view class="advanced-description">新建、保存/批准、删除餐表</view>
     <view class="advanced-actions">
       <button class="secondary-button" bindtap="createPlan">新建草稿</button>
-      <button class="primary-button" disabled="{{mode !== 'fill'}}" bindtap="approvePlan">保存/批准</button>
-      <button class="danger-button" disabled="{{!currentPlan}}" bindtap="deletePlan">删除当前餐表</button>
+      <button class="primary-button" disabled="{{!currentPlan}}" bindtap="saveOrApprovePlan">{{mode === 'fill' ? '保存/批准' : '保存餐表'}}</button>
+      <button class="danger-button" disabled="{{!currentPlan}}" bindtap="deletePlan">{{mode === 'fill' ? '删除草稿' : '删除使用中的餐表'}}</button>
     </view>
   </view>
 
   <view wx:if="{{currentPlan}}" class="editor-card card">
     <view class="field-label">{{mode === 'fill' ? '填写草稿' : '修改餐表'}} · {{currentPlan.statusText}}</view>
     <input class="title-input" value="{{currentPlan.title}}" bindinput="handleTitleInput" placeholder="输入餐表名称" />
-    <view class="date-range">{{currentPlan.startDate}} 至 {{currentPlan.endDate}}</view>
+    <view class="date-editor">
+      <view>
+        <view class="date-label">开始日期</view>
+        <picker mode="date" value="{{currentPlan.startDate}}" bindchange="handleStartDateChange">
+          <view class="date-picker-value">{{currentPlan.startDate}} <text>修改</text></view>
+        </picker>
+      </view>
+      <view class="date-end">
+        <view class="date-label">结束日期</view>
+        <view class="date-end-value">{{currentPlan.endDate}}</view>
+      </view>
+    </view>
+    <view class="date-help">修改开始日期后，下面五天的日期会自动更新。</view>
 
     <view class="edit-day" wx:for="{{currentPlan.days}}" wx:key="date" wx:for-item="day" wx:for-index="dayIndex">
       <view class="edit-day-heading"><text>{{day.name}}</text><text>{{day.date}}</text></view>
