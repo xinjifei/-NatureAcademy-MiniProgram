@@ -1,20 +1,23 @@
-# 自然学堂信息管理小程序文档
-
-这里保存项目目标、当前版本需求、项目阶段和功能设计资料。
+# 项目文档
 
 ## 阅读顺序
 
-1. [项目章程](./charter.md)：了解为什么做、成功条件和成本限制。
-2. [V0.1 MVP 需求](./requirements/v0.1-mvp.md)：了解当前版本的目标、痛点和已明确功能。
-3. [项目路线](./roadmap.md)：了解当前项目所处阶段。
-4. [项目功能图](./项目功能.xmind)：查看功能关系和餐饮表使用流程。
-5. [变更记录](./changelog.md)：查看文档和版本发生过的实际变化。
+1. [项目章程](charter.md)：目标与约束。
+2. [当前 MVP 需求](requirements/weekly-feedback-mvp.md)：产品范围。
+3. [设计基线](superpowers/specs/2026-12-14-weekly-feedback-design.md)：已确认的结构与边界。
+4. [目录职责](architecture/directory.md)、[数据模型](architecture/data-model.md)、[权限](architecture/permissions.md)、[流程](architecture/workflows.md)。
+5. [项目路线](roadmap.md)与[验收标准](acceptance/weekly-feedback.md)。
+6. [变更记录](changelog.md)。
+
+## 当前状态
+
+周反馈 MVP 处于规划和目录骨架阶段；现有小程序仍为餐表原型。目录存在不表示能力已实现。
+
+## 历史资料
+
+[原 MVP 需求](requirements/v0.1-mvp.md)、[餐表设计](v0.1_design.md)及原功能图保留为历史讨论资料，不再作为当前 MVP 范围。
 
 ## 维护规则
 
-- `charter.md` 只在项目目标、成功条件、预算或约束发生变化时更新。
-- `requirements/v0.1-mvp.md` 在 MVP 进入测试前可以继续完善；进入测试后冻结，新的需求另建版本文件。
-- `roadmap.md` 只记录已经确定的阶段，不提前安排未确认的功能。
-- `项目功能.xmind` 用于梳理和讨论；确认后的文字需求以对应版本的 Markdown 文件为准。
-- `changelog.md` 只记录已经发生的变化。
+需求文档定义做什么，架构文档定义边界与约束，specs 保存确认后的设计，plans 保存各模块可执行实施计划。验收清单记录预期，路线记录实际进度。产品决策未明确时显式记录，不以代码默认值代替确认。
 
