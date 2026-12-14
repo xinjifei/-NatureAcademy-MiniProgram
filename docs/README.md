@@ -13,6 +13,8 @@
 
 周反馈 MVP 处于规划和目录骨架阶段；现有小程序仍为餐表原型。目录存在不表示能力已实现。
 
+第一阶段详细设计见 [身份与基础资料](superpowers/specs/2026-12-14-identity-foundation-design.md)，目前待审阅。其中家长申请绑定、班主任核对批准的流程已确认。
+
 ## 历史资料
 
 [原 MVP 需求](requirements/v0.1-mvp.md)、[餐表设计](v0.1_design.md)及原功能图保留为历史讨论资料，不再作为当前 MVP 范围。
